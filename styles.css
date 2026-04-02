@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rentcars - Landing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue:#2563eb;
+      --blue2:#3b82f6;
+      --text:#0f172a;
+      --muted:#64748b;
+      --bg:#f5f8ff;
+      --card:#ffffff;
+      --line:#e5e7eb;
+      --shadow:0 16px 40px rgba(2,6,23,.08);
+      --shadowSoft:0 12px 30px rgba(2,6,23,.06);
+      --radius:18px;
+    }
+
+    * { box-sizing:border-box; margin:0; padding:0; font-family:"Poppins",sans-serif; }
+    body { background:var(--bg); color:var(--text); }
+    img { max-width:100%; display:block; }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+    /* HEADER */
+    header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:18px 0;
+    }
+    .logo { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--blue); }
+    .logo .mark {
+      width:30px; height:30px; border-radius:50%;
+      background:#e6efff; color:var(--blue);
+      display:flex; align-items:center; justify-content:center;
+    }
+    nav { display:flex; gap:26px; }
+    nav a { font-size:14px; color:#475569; }
+    nav a:hover { color:#111827; }
+    .actions { display:flex; align-items:center; gap:14px; }
+    .actions .signin { font-size:14px; color:#475569; }
+    .btn {
+      background:var(--blue); color:#fff; border:none;
+      border-radius:10px; padding:10px 16px;
+      font-size:14px; font-weight:600; cursor:pointer;
+      transition:.3s;
+    }
+    .btn:hover { background:var(--blue2); }
+
+    /* HERO */
+    .hero {
+      display:grid; grid-template-columns:1.05fr .95fr;
+      gap:40px; align-items:center; padding:34px 0 18px;
+    }
+    .hero h1 { font-size:48px; line-height:1.1; letter-spacing:-.5px; }
+    .hero h1 span { color:var(--blue); }
+    .hero p { color:var(--muted); margin:16px 0 18px; max-width:520px; font-size:14px; line-height:1.6; }
+    .stores { display:flex; gap:10px; margin-bottom:18px; }
+    .store-badge {
+      display:flex; align-items:center; gap:10px;
+      background:#0b1220; color:#fff; padding:10px 14px;
+      border-radius:10px; font-size:12px; font-weight:600;
+    }
+    .store-badge i { font-size:16px; }
+    .hero-visual { position:relative; min-height:360px; }
+    .hero-blob {
+      position:absolute; right:-40px; top:-30px;
+      width:520px; height:420px;
+      background:radial-gradient(ellipse at 60% 40%, #e6efff 0%, rgba(230,239,255,.25) 45%, transparent 70%);
+      border-radius:40px; z-index:0;
+    }
+    .hero-visual img {
+      position:relative; z-index:1; width:100%;
+      border-radius:24px; object-fit:cover;
+    }
+
+    /* SEARCH BAR */
+    .searchbar {
+      margin-top:18px; background:var(--card);
+      border-radius:14px; box-shadow:var(--shadow);
+      padding:14px; display:grid;
+      grid-template-columns:1fr 1fr 1fr auto;
+      gap:12px; align-items:center;
+    }
+    .field {
+      border:1px solid var(--line); border-radius:12px;
+      padding:10px 12px; display:flex; align-items:center; gap:10px;
+      min-height:44px; background:#fff;
+    }
+    .field i { color:var(--blue); }
+    .field .meta { display:flex; flex-direction:column; gap:2px; width:100%; }
+    .field .label { font-size:12px; color:#334155; font-weight:600; }
+    .field input {
+      border:none; outline:none; width:100%;
+      font-size:12px; color:var(--muted); background:transparent;
+    }
+    .searchbar .btn {
+      padding:12px 18px; border-radius:12px; min-height:44px;
+    }
+
+    /* SECTIONS */
+    .section { padding:68px 0; }
+    .center { text-align:center; }
+    .title { font-size:32px; letter-spacing:-.3px; }
+    .subtitle { margin-top:10px; color:var(--muted); font-size:14px; line-height:1.6; }
+
+    /* STEPS */
+    .steps { margin-top:30px; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .step {
+      background:var(--card); border-radius:var(--radius);
+      padding:22px; box-shadow:var(--shadowSoft); text-align:center;
+    }
+    .step .icon {
+      width:50px; height:50px; border-radius:14px;
+      background:#eef2ff; color:var(--blue);
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto 12px; font-size:20px;
+    }
+
+    /* POPULAR CARS */
+    .cards { margin-top:28px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .car-card {
+      background:var(--card); border-radius:var(--radius);
+      box-shadow:var(--shadowSoft); padding:14px; transition:.3s;
+    }
+    .car-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+    .car-card img { border-radius:14px; height:140px; width:100%; object-fit:cover; }
+    .car-card h4 { margin-top:10px; font-size:14px; }
+    .car-meta { margin-top:8px; display:flex; gap:12px; align-items:center; color:var(--muted); font-size:12px; }
+    .car-price { margin-top:10px; display:flex; align-items:center; justify-content:space-between; }
+    .car-price b { font-size:16px; }
+    .car-card .btn { width:100%; margin-top:12px; border-radius:12px; }
+
+    /* TESTIMONIALS */
+    .test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px; }
+    .t-card {
+      background:var(--card); border-radius:18px;
+      box-shadow:var(--shadowSoft); display:flex; min-height:190px;
+    }
+    .t-body { flex:1; padding:18px; display:flex; flex-direction:column; justify-content:center; }
+    .t-top { display:flex; align-items:baseline; gap:10px; margin-bottom:10px; }
+    .t-body p { color:var(--muted); font-size:13px; line-height:1.55; margin-bottom:12px; }
+    .t-body b { font-size:14px; }
+    .t-img { width:42%; min-width:140px; object-fit:cover; }
+
+    /* FOOTER */
+    footer { margin-top:60px; background:#0b1220; color:#cbd5f5; }
+    .foot { padding:44px 0; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr 1fr; gap:24px; }
+    .foot h4 { color:#fff; margin-bottom:12px; font-size:14px; }
+    .foot p { font-size:13px; color:#9fb0d9; margin:8px 0; line-height:1.5; }
+    .copy { border-top:1px solid rgba(255Here’s a **refined version of your Rentcars landing page code**, laid out to match the design in the image you uploaded. I’ve polished the spacing, typography, and hover effects so the layout feels sleek and consistent with the mockup.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rentcars - Landing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue:#2563eb;
+      --blue2:#3b82f6;
+      --text:#0f172a;
+      --muted:#64748b;
+      --bg:#f5f8ff;
+      --card:#ffffff;
+      --line:#e5e7eb;
+      --shadow:0 16px 40px rgba(2,6,23,.08);
+      --shadowSoft:0 12px 30px rgba(2,6,23,.06);
+      --radius:18px;
+    }
+
+    * { box-sizing:border-box; margin:0; padding:0; font-family:"Poppins",sans-serif; }
+    body { background:var(--bg); color:var(--text); }
+    img { max-width:100%; display:block; }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+    /* HEADER */
+    header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:18px 0;
+    }
+    .logo { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--blue); }
+    .logo .mark {
+      width:30px; height:30px; border-radius:50%;
+      background:#e6efff; color:var(--blue);
+      display:flex; align-items:center; justify-content:center;
+    }
+    nav { display:flex; gap:26px; }
+    nav a { font-size:14px; color:#475569; transition:.3s; }
+    nav a:hover { color:#111827; }
+    .actions { display:flex; align-items:center; gap:14px; }
+    .actions .signin { font-size:14px; color:#475569; }
+    .btn {
+      background:var(--blue); color:#fff; border:none;
+      border-radius:10px; padding:10px 16px;
+      font-size:14px; font-weight:600; cursor:pointer;
+      transition:.3s;
+    }
+    .btn:hover { background:var(--blue2); }
+
+    /* HERO */
+    .hero {
+      display:grid; grid-template-columns:1.05fr .95fr;
+      gap:40px; align-items:center; padding:34px 0 18px;
+    }
+    .hero h1 { font-size:48px; line-height:1.1; letter-spacing:-.5px; }
+    .hero h1 span { color:var(--blue); }
+    .hero p { color:var(--muted); margin:16px 0 18px; max-width:520px; font-size:14px; line-height:1.6; }
+    .stores { display:flex; gap:10px; margin-bottom:18px; }
+    .store-badge {
+      display:flex; align-items:center; gap:10px;
+      background:#0b1220; color:#fff; padding:10px 14px;
+      border-radius:10px; font-size:12px; font-weight:600;
+    }
+    .store-badge i { font-size:16px; }
+    .hero-visual { position:relative; min-height:360px; }
+    .hero-blob {
+      position:absolute; right:-40px; top:-30px;
+      width:520px; height:420px;
+      background:radial-gradient(ellipse at 60% 40%, #e6efff 0%, rgba(230,239,255,.25) 45%, transparent 70%);
+      border-radius:40px; z-index:0;
+    }
+    .hero-visual img {
+      position:relative; z-index:1; width:100%;
+      border-radius:24px; object-fit:cover;
+    }
+
+    /* SEARCH BAR */
+    .searchbar {
+      margin-top:18px; background:var(--card);
+      border-radius:14px; box-shadow:var(--shadow);
+      padding:14px; display:grid;
+      grid-template-columns:1fr 1fr 1fr auto;
+      gap:12px; align-items:center;
+    }
+    .field {
+      border:1px solid var(--line); border-radius:12px;
+      padding:10px 12px; display:flex; align-items:center; gap:10px;
+      min-height:44px; background:#fff;
+      transition:.3s;
+    }
+    .field:hover { border-color:var(--blue2); }
+    .field i { color:var(--blue); }
+    .field .meta { display:flex; flex-direction:column; gap:2px; width:100%; }
+    .field .label { font-size:12px; color:#334155; font-weight:600; }
+    .field input {
+      border:none; outline:none; width:100%;
+      font-size:12px; color:var(--muted); background:transparent;
+    }
+    .searchbar .btn {
+      padding:12px 18px; border-radius:12px; min-height:44px;
+    }
+
+    /* SECTIONS */
+    .section { padding:68px 0; }
+    .center { text-align:center; }
+    .title { font-size:32px; letter-spacing:-.3px; }
+    .subtitle { margin-top:10px; color:var(--muted); font-size:14px; line-height:1.6; }
+
+    /* STEPS */
+    .steps { margin-top:30px; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .step {
+      background:var(--card); border-radius:var(--radius);
+      padding:22px; box-shadow:var(--shadowSoft); text-align:center;
+    }
+    .step .icon {
+      width:50px; height:50px; border-radius:14px;
+      background:#eef2ff; color:var(--blue);
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto 12px; font-size:20px;
+    }
+
+    /* POPULAR CARS */
+    .cards { margin-top:28px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .car-card {
+      background:var(--card); border-radius:var(--radius);
+      box-shadow:var(--shadowSoft); padding:14px; transition:.3s;
+    }
+    .car-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+    .car-card img { border-radius:14px; height:140px; width:100%; object-fit:cover; }
+    .car-card h4 { margin-top:10px; font-size:14px; }
+    .car-meta { margin-top:8px; display:flex; gap:12px; align-items:center; color:var(--muted); font-size:12px; }
+    .car-price { margin-top:10px; display:flex; align-items:center; justify-content:space-between; }
+    .car-price b { font-size:16px; }
+    .car-card .btn { width:100%; margin-top:12px; border-radius:12px; }
+
+    /* TESTIMONIALS */
+    .test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px; }
+    .t-card {
+      background:var(--card); border-radius:18px;
+      box-shadow:var(--shadowSoft); display:flex; min-height:190px;
+    }
+    .t-body { flex:1; padding:18px; display:flex; flex-direction:column; justify-content:center; }
+    .t-top { display:flex; align-items:baseline; gap:10px; margin-bottom:10px; }
+    .t-body p { color:var(--muted); font-size:13px; line-height:1.55; margin-bottom:12px; }
+    .t-body b { font-size:14px; }
+    .t-img { width:42%; min-width:140px; object-fit:cover; }
+
+    /* FOOTER */
+    footer { margin-top:60px; background:#0b1220; color:#cbd5f5; }
+    .foot { padding:44px 0; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr 1fr; gap:24px; }
+    .foot h4 { color:#fff; margin-bottom:12px; font-size:14px; }
+    .foot p { font-size:13px; color:#9fb0d9; margin:8px 0; line-height
